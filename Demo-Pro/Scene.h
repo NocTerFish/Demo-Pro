@@ -6,7 +6,6 @@
 #include <iostream>
 #include <string>
 #include "RenderContext.h"
-#include "RenderState.h"
 #include "Camera.h"
 #include "Light.h"
 #include "Model.h"
@@ -16,7 +15,6 @@ class Scene
 public:
 	std::map<std::string, std::shared_ptr<Model>> modelMap;
 	Camera camera;					//摄像机
-	RenderState renderState;		//渲染状态
 	std::vector<std::shared_ptr<Light>> lights;	//光源数组
 	float totalTime;				//累计时间
 
@@ -24,7 +22,7 @@ public:
 
 	Scene() : totalTime(0), clearColor(0.1f, 0.1f, 0.1f, 1.0f)
 	{
-		setRenderState();
+
 	}
 
 	~Scene()
@@ -89,12 +87,6 @@ public:
 		return ctx;
 	}
 
-	//自定义修改渲染状态
-	void setRenderState(RenderState _renderState = RenderState::Default3D())
-	{
-		renderState = _renderState;
-	}
-
 	//场景帧更新函数
 	virtual void updata(float dt)
 	{
@@ -116,15 +108,13 @@ public:
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		//应用渲染状态
-		renderState.apply();
-
 		//构建上下文
 		RenderContext ctx = buildContext();
 
 		//遍历调用所有对象的绘制函数
 		for (auto& mod : modelMap)
 		{
+			mod.second->renderState.apply();
 			mod.second->draw(ctx);
 		}
 	}

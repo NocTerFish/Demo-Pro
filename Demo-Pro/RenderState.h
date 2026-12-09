@@ -61,4 +61,15 @@ struct RenderState
 		s.enableDepthTest = true;
 		return s;
 	}
+
+	//ÌŞ³ıÕıÃæÔ¤Éè
+	static RenderState CullFront()
+	{
+		RenderState s;
+		s.enableCullFace = true;
+		s.cullMode = GL_FRONT;
+		s.frontFace = GL_CCW;
+		s.enableDepthTest = true;
+		return s;
+	}
 };

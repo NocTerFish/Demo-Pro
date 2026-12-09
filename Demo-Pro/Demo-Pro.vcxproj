@@ -158,6 +158,7 @@
     <ClCompile Include="glad.c" />
     <ClCompile Include="Instance1.cpp" />
     <ClCompile Include="Instance2.cpp" />
+    <ClCompile Include="Instance3.cpp" />
     <ClCompile Include="OrbitComponent.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mesh.cpp" />
@@ -179,6 +180,7 @@
     <ClInclude Include="Model.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="ModelBuilder.h" />
+    <ClInclude Include="Prepare.h" />
     <ClInclude Include="RenderContext.h" />
     <ClInclude Include="RenderState.h" />
     <ClInclude Include="Scene.h" />
@@ -203,6 +205,17 @@
     <None Include="texture.vert" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="earth.jpg" />
+    <Image Include="jupiter.jpg" />
+    <Image Include="mars.jpg" />
+    <Image Include="mercury.jpg" />
+    <Image Include="moon.jpg" />
+    <Image Include="neptune.jpg" />
+    <Image Include="saturn.jpg" />
+    <Image Include="sun.jpg" />
+    <Image Include="universe.jpg" />
+    <Image Include="uranus.jpg" />
+    <Image Include="venus.jpg" />
     <Image Include="wives1.png" />
     <Image Include="wives2.png" />
     <Image Include="wives3.png" />

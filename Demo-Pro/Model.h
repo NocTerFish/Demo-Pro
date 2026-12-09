@@ -3,12 +3,19 @@
 #include"Mesh.h"
 #include"Material.h"
 #include"RenderContext.h"
+#include"RenderState.h"
 
 class Model : public Object
 {
 public:
 	std::shared_ptr<Mesh> mesh;			//网格数据
 	std::shared_ptr<Material> material;	//材质成员，里面包含着色器的指针进行引用
+	RenderState renderState;			//渲染状态
+
+	Model() : Object()
+	{
+		renderState = RenderState::Default3D();
+	}
 
 	//接受外部传入的顶点信息构建Mesh
 	void inComeMesh(const std::vector<Vertex>& verts, const std::vector<GLushort>& indices = std::vector<GLushort>())

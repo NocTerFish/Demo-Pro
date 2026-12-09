@@ -3,11 +3,9 @@
 #include<iostream>
 #include<vector>
 #include<cmath>
-#include"TexturePool.h"
-#include"MaterialPool.h"
-#include"ShaderLibrary.h"
 #include"Camera.h"
 #include"SceneBuilder.h"
+#include"Prepare.h"
 
 const unsigned int SCR_WIDTH = 1200;
 const unsigned int SCR_HEIGHT = 800;
@@ -82,13 +80,13 @@ static void processInput(GLFWwindow* window, float dt)
 
 	Camera* camera = (Camera*)glfwGetWindowUserPointer(window);	//获得当前窗口的用户指针，转换回摄像机指针
 
-	if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) 
+	if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
 		camera->processKeyboard(F, dt);
-	if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) 
+	if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
 		camera->processKeyboard(B, dt);
-	if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) 
+	if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
 		camera->processKeyboard(L, dt);
-	if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) 
+	if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
 		camera->processKeyboard(R, dt);
 	if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
 		camera->processKeyboard(U, dt);
@@ -111,91 +109,7 @@ static void printInfo(GLFWwindow* window)
 	std::cout << "\033[?25l" << std::flush;
 }
 
-static void readyRender()
-{
-	//准备着色器
-	ShaderLibrary* lib = ShaderLibrary::getInstance();
-	lib->addFromFile("texture", "texture.vert", "texture.frag");
-	lib->addFromFile("color", "color.vert", "color.frag");
-	lib->addFromFile("phong", "phong.vert", "phong.frag");
-	lib->addFromFile("basic", "basic.vert", "basic.frag");
-	lib->addFromFile("texPhong", "texPhong.vert", "texPhong.frag");
 
-	//准备纹理
-	TexturePool* TexPool = TexturePool::getInstance();
-	TexPool->loadTex("wives1", "wives1.png");
-	TexPool->loadTex("wives2", "wives2.png");
-	TexPool->loadTex("wives3", "wives3.png");
-	TexPool->loadTex("wives4", "wives4.png");
-
-	//准备材质
-	MaterialPool* matPool = MaterialPool::getInstance();
-
-	//创建坐标轴用的0号材质
-	std::shared_ptr<Material> mat0 = std::make_shared<VertexColorMaterial>();
-	mat0->shader = lib->get("color");
-	matPool->loadMat("mat0", mat0);
-
-	//创建材质1
-	auto mat1 = std::make_shared<TextureMaterial>();
-	mat1->shader = lib->get("texture");
-	mat1->tex1 = TexPool->getTex("wives1");
-	mat1->mixRate = 0.0f;
-	matPool->loadMat("mat1", mat1);
-	//创建材质2
-	auto mat2 = std::make_shared<TextureMaterial>();
-	mat2->shader = lib->get("texture");
-	mat2->tex1 = TexPool->getTex("wives2");
-	mat2->mixRate = 0.0f;
-	matPool->loadMat("mat2", mat2);
-	//创建材质3
-	auto mat3 = std::make_shared<TextureMaterial>();
-	mat3->shader = lib->get("texture");
-	mat3->tex1 = TexPool->getTex("wives4");
-	mat3->mixRate = 0.0f;
-	matPool->loadMat("mat3", mat3);
-	//创建材质4
-	auto mat4 = std::make_shared<TextureMaterial>();
-	mat4->shader = lib->get("texture");
-	mat4->tex1 = TexPool->getTex("wives2");
-	mat4->tex2 = TexPool->getTex("wives3");
-	mat4->mixRate = 0.5f;
-	matPool->loadMat("mat4", mat4);
-
-	//创建光照材质
-	auto matPhong = std::make_shared<PhongMaterial>();
-	matPhong->shader = lib->get("phong");
-	matPool->loadMat("matPhong", matPhong);
-
-	//创建基础材质
-	auto matBasic = std::make_shared<BasicMaterial>();
-	matBasic->shader = lib->get("basic");
-	matPool->loadMat("matBasic", matBasic);
-
-	//贴图光照材质1
-	auto mtp1 = std::make_shared<texPhongMaterial>();
-	mtp1->shader = lib->get("texPhong");
-	mtp1->tex = TexPool->getTex("wives1");
-	matPool->loadMat("mtp1", mtp1);
-
-	//贴图光照材质2
-	auto mtp2 = std::make_shared<texPhongMaterial>();
-	mtp2->shader = lib->get("texPhong");
-	mtp2->tex = TexPool->getTex("wives2");
-	matPool->loadMat("mtp2", mtp2);
-
-	//贴图光照材质3
-	auto mtp3 = std::make_shared<texPhongMaterial>();
-	mtp3->shader = lib->get("texPhong");
-	mtp3->tex = TexPool->getTex("wives3");
-	matPool->loadMat("mtp3", mtp3);
-
-	//贴图光照材质4
-	auto mtp4 = std::make_shared<texPhongMaterial>();
-	mtp4->shader = lib->get("texPhong");
-	mtp4->tex = TexPool->getTex("wives4");
-	matPool->loadMat("mtp4", mtp4);
-}
 
 int main()
 {
@@ -238,11 +152,11 @@ int main()
 	glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &nrAttributes);
 	std::cout << "GPU支持的最大顶点属性数: " << nrAttributes << std::endl;
 
-	//渲染工具准备
-	readyRender();
+	//准备渲染所需资源
+	prepare();
 
 	//创建场景实例
-	Instance2 scene;
+	Instance3 scene;
 	scene.init();
 
 	//获得当前场景的相机指针，将其转化为void类型指针，放入窗口用户指针中供回调引用

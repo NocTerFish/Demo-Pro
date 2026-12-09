@@ -32,7 +32,7 @@ struct CameraConfig
 	float fov = 45.0f;				//视野角度
 
 	float nearPlane = 0.1f;			// 近平面
-	float farPlane = 100.0f;		// 远平面
+	float farPlane = 300.0f;		// 远平面
 
 	float movementSpeed = 3.0f;		//移动速度
 	float mouseSensitivity = 0.1f;	//鼠标灵敏度

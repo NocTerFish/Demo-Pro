@@ -8,9 +8,6 @@
 
 void Instance1::init()
 {
-	//ÉùÃ÷äÖÈ¾×´Ì¬
-	renderState = RenderState::Default3D();
-
 	//·ÃÎÊ²ÄÖÊ³Ø
 	MaterialPool* matPool = MaterialPool::getInstance();
 

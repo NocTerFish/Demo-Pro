@@ -90,6 +90,9 @@
     <ClCompile Include="DirLight.cpp">
       <Filter>object</Filter>
     </ClCompile>
+    <ClCompile Include="Instance3.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Vertex.h">
@@ -161,6 +164,9 @@
     <ClInclude Include="LightBuilder.h">
       <Filter>object</Filter>
     </ClInclude>
+    <ClInclude Include="Prepare.h">
+      <Filter>源文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="color.vert">
@@ -205,6 +211,39 @@
       <Filter>texture</Filter>
     </Image>
     <Image Include="wives4.png">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="venus.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="earth.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="jupiter.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="mars.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="mercury.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="moon.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="neptune.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="saturn.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="sun.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="uranus.jpg">
+      <Filter>texture</Filter>
+    </Image>
+    <Image Include="universe.jpg">
       <Filter>texture</Filter>
     </Image>
   </ItemGroup>
